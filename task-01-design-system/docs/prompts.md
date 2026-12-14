@@ -13,7 +13,7 @@ Then write a Node script at task-01-design-system/scripts/convert-tokens.mjs tha
 Rules:
 
 1. Read every value from the JSON. Do not type any hex value, size or font name into the script. If a value is not in the JSON, leave it out and tell me.
-2. Colour roles are used on the interface. Primitive colours are not. The collection called "ref" holds primitives, so output them as --ref-* properties and mark them in a comment as internal. Output every role as --color-* (for example "On Primary Container" becomes --color-on-primary-container). A role whose value is an alias such as {ref.primary.40} must become var(--ref-primary-40), never a copied hex.
+2. Colour roles are used on the interface. Primitive colours are not. The collection called "ref" holds primitives, so output them as --ref-_ properties and mark them in a comment as internal. Output every role as --color-_ (for example "On Primary Container" becomes --color-on-primary-container). A role whose value is an alias such as {ref.primary.40} must become var(--ref-primary-40), never a copied hex.
 3. Convert 8-digit hex colours to rgba() so older Android browsers handle them.
 4. Each shadow has separate offsetX, offsetY, blur, spread and colour. Combine them into one valid box-shadow value for --shadow-soft, --shadow-medium and --shadow-hard.
 5. For each of the 15 text styles, output font-family, font-weight, font-size, line-height and letter-spacing as custom properties. Use rem for sizes, assuming a 16px base, and say so in a comment.
@@ -53,7 +53,7 @@ Drafted with Claude's help, then sent by me. Check this matches what was actuall
 4. Yes, treat Extended Colors as roles.
 5. Yes, round alpha to 3 decimals.
 6. Yes, leave those fields out, but tell me if any of them has a value that is not the default.
-Now write the script and tokens.css, and tell me the property count.
+   Now write the script and tokens.css, and tell me the property count.
 
 ## Agent response 2 (after writing the script)
 
@@ -73,7 +73,7 @@ Assumptions:
 - 8-digit hex → rgba(); 6-digit left as hex.
 - rgba() alpha rounded to 3 decimals.
 - Converted decimals rounded to 5 places.
-- ref emitted as --ref-*, marked internal.
+- ref emitted as --ref-\*, marked internal.
 - Omitted typography fields per your rule.
 - Font families with spaces are quoted.
 
@@ -96,12 +96,13 @@ Drafted with Claude's help, then edited by me. Sent to OpenCode in a new session
 Create one file at task-01-design-system/screen-with-system.html. Read task-01-design-system/tokens.css first and use it as the only source of colour, typography and shadow. Link it with <link rel="stylesheet" href="tokens.css">. Do not create any other file except this one.
 
 Rules:
-1. Do not write any raw colour value anywhere in the file: no hex, no rgb(), rgba() or hsl(), including inside SVG. Use var(--color-...) roles only. Never use the --ref-* properties, because they are internal. For icons use currentColor.
-2. For text, use the --text-* properties of the style that fits each element (for example --text-title-large-font-size with its font-weight, line-height and letter-spacing). Do not type any font size, weight, line height or letter spacing yourself.
+
+1. Do not write any raw colour value anywhere in the file: no hex, no rgb(), rgba() or hsl(), including inside SVG. Use var(--color-...) roles only. Never use the --ref-\* properties, because they are internal. For icons use currentColor.
+2. For text, use the --text-\* properties of the style that fits each element (for example --text-title-large-font-size with its font-weight, line-height and letter-spacing). Do not type any font size, weight, line height or letter spacing yourself.
 3. For shadows use --shadow-soft, --shadow-medium or --shadow-hard. Do not invent a shadow.
 4. You may add one <link> to load the font Noto Sans, weights 400 and 500 only.
 5. Do not use gradients or any decorative effect that is not in tokens.css.
 
 Build a single mobile screen for a parent of a pupil at Surulere Heritage Primary School. It shows: the school name; the pupil's name (Ayomide Bello, Primary 4); term fees owed ₦85,000; amount paid so far ₦45,000; balance ₦40,000; next instalment due date 15 November 2026; a "Pay now" button; and a short line saying payments are confirmed on this screen straight away.
 
-After writing it, list every file you created. Then list, for each element on the screen, which --color-* role and which --text-* style you used, and anything you could not do with the tokens.
+After writing it, list every file you created. Then list, for each element on the screen, which --color-_ role and which --text-_ style you used, and anything you could not do with the tokens.
